@@ -1,0 +1,123 @@
+:root {
+    --background-color: #111;
+    --text-color: #fff;
+    --container-background-color: #1e1e1e;
+    --list-item-bg: #222;
+    --delete-btn-color: #ff4c4c;
+    --delete-btn-hover: #ff1a1a;
+    --line-through-color: #888;
+    --add-btn: #007bff;
+    --add-btn-hover: #0056b3;
+}
+body {
+    padding: 0;
+    margin: 0;
+    background-color: var(--background-color);
+    color:var(--text-color);
+}
+.container {
+    background-color: var(--container-background-color);
+    max-width: 400px;
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: none;
+    border-radius: 10px;
+    
+}
+#task-ip {
+    padding: 0.3rem;
+    width: 15rem;
+    border-radius: 3px;
+    padding: 0.5rem 0.7rem;
+    border: none;
+}
+.input-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+#add-btn {
+    padding: 0.5rem 0.7rem;
+    width: 3rem;
+    border: none;
+    border-radius: 3px;
+    background-color: var(--add-btn);
+}
+#add-btn:hover {
+    background-color: var(--add-btn-hover);
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  /* gap: 8rem; */
+  justify-content: space-between;
+  align-items: center;
+  background: #222;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  width: 19rem;
+}
+
+.task-text {
+  flex: 1;
+  text-align: left;
+  word-wrap: break-word;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.actions input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.actions i {
+  cursor: pointer;
+  color: #ff4c4c;
+  transition: 0.3s;
+}
+
+.actions i:hover {
+  color: #ff1a1a;
+}
+
+/* Completed task */
+.completed {
+  text-decoration: line-through;
+  color: #888;
+}
+@media screen and (max-width:411px){
+    .container {
+        width: 90%;
+        margin: 1rem auto;
+    }
+    .input-box {
+        width: 100%;
+    }
+    .li {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin: 6px 0;
+        gap: 6px;
+    }
+    .li span {
+        flex: 1;
+        word-break: break-word;
+    }
+}

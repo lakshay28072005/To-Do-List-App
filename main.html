@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <div class="container">
+        <h1>To Do List</h1>
+        <div class="input-box">
+            <input type="text" id="task-ip" placeholder="Add Tasks">
+            <button id="add-btn">Add</button>
+        </div>
+        <ul class="task-list"></ul>
+    </div>
+    
+    <!-- Js logic----> 
+     <script>
+       
+const taskInput = document.getElementById("task-ip");
+const addBtn = document.getElementById("add-btn");
+const taskList = document.querySelector(".task-list");
+
+addBtn.addEventListener("click", () => {
+  const task = taskInput.value.trim();
+
+  if (task === "") {
+    alert("Please enter a task!");
+    return;
+  }
+
+  let li = document.createElement("li");
+  li.innerHTML = `
+    <span class="task-text">${task}</span>
+    <div class="actions">
+      <input type="checkbox" class="checkTask">
+      <i class="fa-solid fa-trash deleteBtn"></i>
+    </div>
+  `;
+
+  taskList.appendChild(li);
+  taskInput.value = "";
+
+  const checkBox = li.querySelector(".checkTask");
+  checkBox.addEventListener("change", () => {
+    li.querySelector(".task-text").classList.toggle("completed", checkBox.checked);
+  });
+
+  const deleteBtn = li.querySelector(".deleteBtn");
+  deleteBtn.addEventListener("click", () => {
+    li.remove();
+  });
+});
+     </script>
+</body>
+</html>
